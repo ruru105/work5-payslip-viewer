@@ -491,10 +491,27 @@ async function parsePDF(buf){
 // ====================================================================
 // CSV Parser
 // ====================================================================
+// 1行を引用符を考慮してカンマで分割する("250,000" や "" エスケープに対応)
+function splitCsvLine(line){
+  const cells=[];let cur='';let inQ=false;
+  for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(inQ){
+      if(ch==='"'&&line[i+1]==='"'){cur+='"';i++;}
+      else if(ch==='"'){inQ=false;}
+      else cur+=ch;
+    }else if(ch==='"'){inQ=true;}
+    else if(ch===','){cells.push(cur);cur='';}
+    else cur+=ch;
+  }
+  cells.push(cur);
+  return cells;
+}
+
 function parseCSV(text){
   const ms={};
   for(const line of text.trim().split('\n')){
-    const p=line.split(',').map(s=>s.trim());
+    const p=splitCsvLine(line).map(s=>s.trim());
     if(p.length<3) continue;
     // 金額に桁区切りカンマが含まれる場合(例: 250,000)に備え、
     // 3列目以降をすべて金額フィールドとして連結する

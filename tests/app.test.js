@@ -40,6 +40,12 @@ test('parseCSV: 金額に桁区切りカンマが含まれていても読み取�
   assert.equal(ms['2026-04'].items['earnings.basic_salary'], 250000);
 });
 
+test('parseCSV: 引用符付きの金額("250,000")も読み取る', () => {
+  const ms = app.parseCSV('2026-04,基本給,"250,000"\r\n2026-04,"差引支給額","300,000"\r\n2026-04,"住民税",""\r\n');
+  assert.equal(ms['2026-04'].items['earnings.basic_salary'], 250000);
+  assert.equal(ms['2026-04'].items['totals.net_pay'], 300000);
+});
+
 test('parseCSV: 賞与月(B)・不正な年月・数値でない金額・列不足', () => {
   const ms = app.parseCSV('2026-06B,基本給,100000\n2026/06,基本給,1\n2026-05,基本給,abc\n2026-05,基本給\n');
   assert.ok(ms['2026-06B']);

@@ -341,6 +341,9 @@ async function parsePDF(buf){
     cMapUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/',
     cMapPacked:true,
     CMapReaderFactory:InlineCMapReaderFactory,
+    // CVE-2024-4367対策: 悪意あるPDFによる任意JavaScript実行を防ぐため、
+    // isEvalSupportedを明示的にfalseにする(pdf.js公式の回避策)
+    isEvalSupported:false,
   }).promise;
   const pg=await pdf.getPage(1);
   const tc=await pg.getTextContent();

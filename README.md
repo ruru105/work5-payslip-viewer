@@ -1,5 +1,7 @@
 # 作品5:給料明細ビューア(Payslip Viewer)
 
+[![tests](https://github.com/ruru105/work5-payslip-viewer/actions/workflows/tests.yml/badge.svg)](https://github.com/ruru105/work5-payslip-viewer/actions/workflows/tests.yml)
+
 給料明細を読み込み、手取りや支給・控除の推移を確認するツールです。毎月の明細を1枚ずつ見返すだけでは気づきにくい「少しずつの変化」を、グラフと一覧表でまとめて把握できます。
 
 データはすべてブラウザの中だけで処理され、外部(サーバーなど)には送信されません。
